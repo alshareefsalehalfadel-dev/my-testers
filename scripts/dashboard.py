@@ -34,7 +34,6 @@ import sys
 import tempfile
 import threading
 import webbrowser
-import xml.etree.ElementTree as ET
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path

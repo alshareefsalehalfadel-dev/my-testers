@@ -20,6 +20,8 @@
 | ID | Severity | Finding | Fix Applied |
 | --- | --- | --- | --- |
 | BT-MT-001 | **Low** | Missing repo-level Blue Team rule scaffold & Semgrep/Gitleaks/TruffleHog workflow (Layer 4). | Added `.agent/rules/blue-team-gate.md` and `.github/workflows/ci-blue-team-scan.yml`. |
+| BT-MT-002 | **Medium** | All 8 legacy GitHub Actions workflows used unpinned `@v2`–`@v5` tags. | Pinned all 48 action references across all 8 workflows to full 40-char commit SHAs (with `# vX` comments). |
+| BT-MT-003 | **Low** | 5 Semgrep `use-defused-xml` matches blocked CI (`dashboard.py:37` unused import; `crawl.py`/`screen.py` only call `ET.Element()`; `dashboard_demo.py` uses `saxutils.escape`; `ecr_trace.py` already guards `<=5MB`/no NUL/no DOCTYPE/no ENTITY). | Removed unused `ET` import in `dashboard.py` and added documented `# nosemgrep` triage comments on the 4 remaining stdlib lines. |
 
 ---
 
