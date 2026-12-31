@@ -31,7 +31,7 @@ import shlex
 import stat
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml  # guarded by parse_xml_bytes (<=5MB, no NUL, no DOCTYPE/ENTITY)
 from pathlib import Path
 
 KEYS = {"KEYCODE_BACK": "Back", "4": "Back", "KEYCODE_ENTER": "Enter", "66": "Enter",

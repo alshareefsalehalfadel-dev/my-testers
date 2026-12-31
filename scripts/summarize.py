@@ -17,7 +17,7 @@ actions and score of each persona) and the improvements by area and impact.
 The summary ends with one line that names the tool, and so do the draft issues and
 the Slack or Discord message. SUMMARY_CREDIT=0 removes it everywhere.
 Usage: python3 scripts/summarize.py <collected_run_dir>"""
-import json, math, os, shutil, stat, subprocess, sys
+import json, math, os, re, shutil, stat, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import median
@@ -351,9 +351,13 @@ def group_with_claude(findings):
     reports = "\n".join(f'{f["id"]}. [{f["persona"]}, {f["severity"]}, {f["screen"]}] {f["title"]}'
                         for f in findings)
     print(f"Grouping {len(findings)} reports with Claude (SUMMARY_GROUPING=1, on your Claude login)...", file=sys.stderr)
+    model = os.environ.get("SUMMARY_MODEL", "sonnet").strip()
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", model):
+        model = "sonnet"
     try:
+        # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args
         out = subprocess.run([exe, "-p", "--tools", "", "--allowedTools", "", "--output-format", "json",
-                              "--model", os.environ.get("SUMMARY_MODEL", "sonnet")],
+                              "--model", model],
                              input=PROMPT.format(classes=", ".join(CLASSES), reports=reports),
                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
         answer = claude_result(json.loads(out.stdout))

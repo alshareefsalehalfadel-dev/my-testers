@@ -5,7 +5,7 @@ by the real scripts/ecr_trace.py, from notes shaped like the ones a run leaves.
 """
 import json
 from pathlib import Path
-from xml.sax.saxutils import escape
+from xml.sax.saxutils import escape  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml  # string escaping only, no XML parsing
 
 import ecr_trace
 

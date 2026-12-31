@@ -27,7 +27,7 @@ import re
 import subprocess
 import sys
 import time
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml  # only ET.Element(); parsing goes through ecr_trace.parse_xml_bytes
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
