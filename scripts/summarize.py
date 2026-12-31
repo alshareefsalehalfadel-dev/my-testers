@@ -17,7 +17,7 @@ actions and score of each persona) and the improvements by area and impact.
 The summary ends with one line that names the tool, and so do the draft issues and
 the Slack or Discord message. SUMMARY_CREDIT=0 removes it everywhere.
 Usage: python3 scripts/summarize.py <collected_run_dir>"""
-import json, math, os, shutil, stat, subprocess, sys
+import json, math, os, re, shutil, stat, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import median
