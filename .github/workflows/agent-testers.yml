@@ -338,7 +338,9 @@ jobs:
         env: { MAESTRO_VERSION: 2.12.1 }
         run: |
           npm install -g --silent pnpm@10 && (cd .ecr && pnpm install --frozen-lockfile --silent)
-          curl -fsSL "https://get.maestro.mobile.dev" | bash >/dev/null
+          curl -fsSL "https://get.maestro.mobile.dev" -o /tmp/install-maestro.sh
+          bash /tmp/install-maestro.sh >/dev/null
+          rm -f /tmp/install-maestro.sh
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       # The last replay of each trace runs in this group: its processes reach the phone
       # through the loopback, and nothing else (scripts/replay_set.py checks it first).

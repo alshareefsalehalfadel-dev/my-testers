@@ -38,7 +38,9 @@ jobs:
         run: |
           pip install -q pillow
           npm install -g --silent pnpm@10 && (cd .ecr && pnpm install --frozen-lockfile --silent)
-          curl -fsSL "https://get.maestro.mobile.dev" | bash >/dev/null
+          curl -fsSL "https://get.maestro.mobile.dev" -o /tmp/install-maestro.sh
+          bash /tmp/install-maestro.sh >/dev/null
+          rm -f /tmp/install-maestro.sh
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Enable KVM
         run: |
